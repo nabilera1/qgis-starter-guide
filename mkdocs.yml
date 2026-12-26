@@ -1,0 +1,85 @@
+site_name: "GeoLab 공간정보 연구실"
+site_description: "QGIS로 시작하는 공간데이터 사이언스. 고등학생, 대학생, 초보자를 위한 실습 중심 QGIS 교재"
+site_url: https://nabilera1.github.io/qgis-starter-guide/
+repo_url: https://github.com/nabilera1/qgis-starter-guide
+repo_name: nabilera1/qgis-starter-guide
+docs_dir: .site-src
+site_dir: _site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: ko
+  font: false
+  custom_dir: theme/overrides
+  logo: img/logo.svg
+  favicon: img/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: 어두운 화면으로}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: 밝은 화면으로}
+  features:
+    - navigation.footer
+    - navigation.sections
+    - content.code.copy
+    - search.highlight
+    - toc.follow
+
+extra_css: [css/geolab.css]
+extra_javascript: [js/quiz.js]
+
+plugins:
+  - search:
+      lang: [ko, en]
+
+hooks: [scripts/site_hooks.py]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true, toc_depth: 3}
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist: {custom_checkbox: true}
+
+validation:
+  links: {not_found: warn, anchors: warn}
+
+nav:
+  - 홈: index.md
+  - 연구실 안내:
+      - 연구실 안내: pages/00-lab-guide.md
+      - QGIS 설치하기: pages/00-1-install.md
+      - 실습 데이터 내려받기: pages/00-2-data.md
+  - A. 지도 읽기:
+      - 1차시 QGIS와 첫 지도: pages/01-first-map.md
+      - 2차시 벡터와 래스터: pages/02-vector-raster.md
+      - 3차시 좌표계: pages/03-crs.md
+  - B. 지도 만들기:
+      - 4차시 단계구분도: pages/04-choropleth.md
+      - 5차시 데이터 만들기: pages/05-create-data.md
+      - 6차시 지도 조판: pages/06-layout.md
+  - C. 공간 분석:
+      - 7차시 공간 결합: pages/07-spatial-join.md
+      - 8차시 버퍼와 중첩: pages/08-buffer-overlay.md
+      - 9차시 지형 분석: pages/09-terrain.md
+      - 10차시 위성영상 NDVI: pages/10-ndvi.md
+  - D. 확장 연구:
+      - 11차시 모델과 PyQGIS: pages/11-model-pyqgis.md
+      - 12차시 GeoPandas: pages/12-geopandas.md
+      - 탐구 프로젝트: pages/13-project.md
+  - 자료실:
+      - 용어집과 문제 해결: pages/14-glossary-faq.md
+      - 선생님을 위한 안내: pages/15-teacher.md
+      - 데이터 출처: pages/16-sources.md
